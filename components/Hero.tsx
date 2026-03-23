@@ -3,10 +3,11 @@ import { Spotlight } from "./ui/Spotlight";
 import { cn } from "@/utils/utils";
 import { TextGenerateEffect } from "./ui/TextGenerator";
 import MagicButton from "./ui/MagicButton";
+import Links from "./Links";
 
 const Hero = () => {
   return (
-    <div className="pb-20 pt-36">
+    <div className="realative pb-20 pt-36">
       <div>
         <Spotlight
           className="top-40 left-10 md:left-32 md:top-20 h-screen"
@@ -28,7 +29,7 @@ const Hero = () => {
         )}
       >
         {/* Radial gradient for the container to give a faded look */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] dark:bg-black"></div>
+        <div className="absolute inset-0 flex items-center justify-center bg-black [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] dark:bg-black"></div>
       </div>
       </div>
       <div className="flex justify-center">
@@ -40,7 +41,7 @@ const Hero = () => {
           words="Full Stack Developer"
           className="max-w-[89vw] mt-10 text-5xl font-semibold md:text-2xl leading-relaxed"
         />
-        <p className="mb-10 text-center">HI, Iam john </p>
+       <Links />
         <a href='#' >
           <MagicButton title="Explore My Work" />
         </a>

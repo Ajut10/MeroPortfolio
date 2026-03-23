@@ -1,3 +1,30 @@
+'use client';
+
+import React, { Suspense } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls, Float, Environment, useGLTF } from '@react-three/drei';
+import * as THREE from 'three';
+
+function Avatar() {
+  const { scene } = useGLTF('/Robot.glb'); // ← Change this path
+  const avatarRef = React.useRef<THREE.Group>(null);
+
+  useFrame((state) => {
+    if (avatarRef.current) {
+      avatarRef.current.rotation.y = state.clock.elapsedTime * 0.15;
+    }
+  });
+
+  return (
+    <primitive
+      ref={avatarRef}
+      object={scene}
+      scale={1}
+      position={[0, -1.8, 0]}
+    />
+  );
+}
+
 export default function AboutMe() {
   return (
     <main className="relative min-h-screen bg-black text-white px-6 sm:px-10 py-20 overflow-hidden">
@@ -9,38 +36,70 @@ export default function AboutMe() {
         bg-[size:40px_40px] pointer-events-none"
       />
 
-      <div className="relative max-w-5xl mx-auto">
-        {/* Heading */}
-        <h1 className="text-4xl sm:text-5xl font-bold mb-6">About Me</h1>
+      <div className="relative max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          
+          {/* Left Side - Text Content */}
+          <div className="space-y-8">
+            <h1 className="text-5xl sm:text-6xl font-bold tracking-tight">
+              About Me
+            </h1>
 
-        {/* Intro */}
-        <p className="text-white/70 text-lg leading-relaxed mb-10">
-          Hi, I’m a full-stack developer passionate about building scalable web
-          applications and modern digital experiences. I enjoy working with
-          clean UI, structured backend systems, and performance-optimized
-          architecture.
-        </p>
+            <p className="text-white/70 text-lg leading-relaxed">
+              Hi, I’m a full-stack developer passionate about building scalable 
+              web applications and modern digital experiences. I enjoy working 
+              with clean UI, structured backend systems, and performance-optimized 
+              architecture.
+            </p>
 
-        {/* Experience / Vision */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-semibold mb-4">My Vision</h2>
-          <p className="text-white/70 leading-relaxed">
-            I focus on building systems that are not only functional but
-            scalable and maintainable. My goal is to create impactful digital
-            products — from ride-sharing platforms to learning management
-            systems — that solve real-world problems.
-          </p>
-        </div>
+            <div>
+              <h2 className="text-2xl font-semibold mb-4 text-cyan-400">My Vision</h2>
+              <p className="text-white/70 leading-relaxed">
+                I focus on building systems that are not only functional but 
+                scalable and maintainable. My goal is to create impactful digital 
+                products — from ride-sharing platforms to learning management 
+                systems — that solve real-world problems.
+              </p>
+            </div>
 
-        {/* Call to Action */}
-        <div className="mt-16">
-          <a
-            href="/ajut_Resume.pdf"
-            download
-            className="inline-block px-6 py-3 bg-white text-black font-medium rounded-lg hover:scale-105 transition"
-          >
-            Download CV
-          </a>
+            <div className="pt-6">
+              <a
+                href="/ajut_Resume.pdf"
+                download
+                className="inline-block px-8 py-3.5 bg-white text-black font-medium rounded-xl hover:scale-105 active:scale-95 transition-all duration-300"
+              >
+                Download CV
+              </a>
+            </div>
+          </div>
+
+          {/* Right Side - 3D Human Avatar */}
+          <div className="relative h-[520px] md:h-[620px] rounded-3xl overflow-hidden border border-white/10 bg-zinc-950/50 backdrop-blur-xl">
+            <Canvas camera={{ position: [0, 1, 7], fov: 42 }}>
+              <Suspense fallback={null}>
+                <ambientLight intensity={0.7} />
+                <directionalLight position={[5, 10, 8]} intensity={1.8} />
+                <pointLight position={[-5, 5, -5]} color="#a855f7" intensity={0.6} />
+
+                <Float speed={1.8} rotationIntensity={0.6} floatIntensity={0.5}>
+                  <Avatar />
+                </Float>
+
+                <Environment preset="night" />
+                <OrbitControls 
+                  enablePan={false} 
+                  enableZoom={false} 
+                  enableDamping 
+                  dampingFactor={0.1}
+                  minPolarAngle={Math.PI * 0.4}
+                  maxPolarAngle={Math.PI * 1.6}
+                />
+              </Suspense>
+            </Canvas>
+
+            {/* Subtle glow overlay */}
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+          </div>
         </div>
       </div>
     </main>

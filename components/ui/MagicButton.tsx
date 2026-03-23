@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 const MagicButton = ({ title }: { title: string }) => {
   return (
@@ -8,7 +8,7 @@ const MagicButton = ({ title }: { title: string }) => {
         <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-10 py-1 text-lg font-medium text-white backdrop-blur-3xl">
           {title}
         </span>
-      </button>{" "}
+      </button>{' '}
     </div>
   );
 };
