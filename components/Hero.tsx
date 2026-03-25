@@ -19,7 +19,7 @@ const Hero = () => {
         />
         <Spotlight className="top-28 left-80 h-[80vh] w-[50vw]" fill="blue" />
       </div>
-      <div className="flex h-screen w-full items-center justify-center absolute top-0 left-0">
+      <div className="flex h-screen w-full items-center justify-center absolute top-0 left-0 pointer-events-none">
         <div
         className={cn(
           "h-screen w-full",
@@ -34,15 +34,16 @@ const Hero = () => {
       </div>
       <div className="flex justify-center">
         <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col justify-center items-center">
-          <h4 className="text-xl tracking-widest md:text-6xl text-white" style={{fontFamily: 'var(--font-orbitron)'}}>
-           Hi, I am Ajut Dangol
-          </h4>
+          <TextGenerateEffect className="text-9xl tracking-widest md:text-6xl text-white" 
+          words="Hi, I am Ajut Dangol" />
+          
+        
         <TextGenerateEffect
           words="Full Stack Developer"
           className="max-w-[89vw] mt-10 text-5xl font-semibold md:text-2xl leading-relaxed"
         />
        <Links />
-        <a href='#' >
+        <a href='#projects' >
           <MagicButton title="Explore My Work" />
         </a>
         </div>

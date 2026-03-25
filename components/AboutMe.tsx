@@ -41,7 +41,7 @@ export default function AboutMe() {
           
           {/* Left Side - Text Content */}
           <div className="space-y-8">
-            <h1 className="text-5xl sm:text-6xl font-bold tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight" style={{fontFamily: 'var(--font-orbitron)'}}>
               About Me
             </h1>
 
@@ -56,9 +56,7 @@ export default function AboutMe() {
               <h2 className="text-2xl font-semibold mb-4 text-cyan-400">My Vision</h2>
               <p className="text-white/70 leading-relaxed">
                 I focus on building systems that are not only functional but 
-                scalable and maintainable. My goal is to create impactful digital 
-                products — from ride-sharing platforms to learning management 
-                systems — that solve real-world problems.
+                scalable and maintainable. I’m passionate about clean code, and intuitive user interfaces. I’m always eager to learn new technologies and improve my skills to create impactful digital solutions.
               </p>
             </div>
 
