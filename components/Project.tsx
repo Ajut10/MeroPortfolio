@@ -9,6 +9,7 @@ interface Project {
   fullDesc: string;
   tech: string[];
   image: string;
+  btntype?: string;
   link: string;
 }
 
@@ -16,8 +17,21 @@ const Project = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const projects = [
-    {
+    
+      {
       id: 1,
+      title: 'KitabFlow',
+      shortDesc: 'A chatbot application integrated with Groq AI.',
+      fullDesc:
+        "KitabFlow is an intelligent chatbot application powered by Groq AI, designed for fast and responsive conversational experiences. Built with the MERN stack, it features real-time AI responses, conversation history, and a clean chat interface. The app leverages Groq's high-speed inference to deliver near-instant replies, making interactions feel natural and fluid.",
+      tech: ['React', 'Node.js', 'MongoDB', 'Express', 'Groq AI'],
+      image: '/kitabflow.jpg',
+      btntype: 'View Project',
+      link: 'https://kitabflow.ajut.com.np',
+    },
+    {
+
+      id: 2,
       title: 'GadiSewa',
       shortDesc: 'A ride-sharing platform built with MERN stack.',
       fullDesc:
@@ -31,28 +45,21 @@ const Project = () => {
         'Google Maps API',
       ],
       image: '/gadisewa.jpg',
+      btntype: 'View Github',
       link: 'https://github.com/Ajut10/GadiSewa',
     },
     {
-      id: 2,
+      id: 3,
       title: 'Liquor Ecommerce',
       shortDesc: 'An Liquor ecommerce platform built with MERN stack.',
       fullDesc:
         'A full-featured ecommerce platform with admin dashboard, inventory management, and secure checkout. Includes features like product filter, wishlist, and multi-vendor support. The platform is optimized for performance.',
       tech: ['React', 'Node.js', 'MongoDB', 'Stripe', 'JWT'],
       image: '/ecommerce.jpg',
+      btntype: 'View Github',
       link: 'https://github.com/Ajut10/jadiya',
     },
-    {
-      id: 3,
-      title: 'Chat App',
-      shortDesc: 'A real-time chat application built with MERN stack.',
-      fullDesc:
-        'A real-time chat application that supports private messaging, group chats, and multimedia sharing. Built with the MERN stack and Socket.io for real-time communication, it features user authentication, message history, and typing indicators. The app is designed for scalability and can handle thousands of concurrent users.',
-      tech: ['React', 'Node.js', 'MongoDB', 'Express', 'Socket.io'],  
-      image: '/chatapp.jpg',
-      link: 'https://github.com/Ajut10/PalmMindTask',
-    }
+    
   ];
 
   return (
@@ -64,11 +71,11 @@ const Project = () => {
         Projects
       </h1>
 
-      <div className="flex gap-6 h-50 mt-20">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {projects.map((project) => (
           <div
             key={project.id}
-            className="w-1/2 flex flex-col gap-4 h-full p-4 bg-white/20 rounded-lg hover:scale-105 transition duration-300 cursor-pointer text-center"
+            className="flex flex-col gap-4  p-4 bg-white/20 rounded-lg hover:scale-105 transition duration-300 cursor-pointer text-center"
             onClick={() => setSelectedProject(project)}
           >
             <h2 className="text-xl font-semibold text-cyan-400">
@@ -76,13 +83,13 @@ const Project = () => {
             </h2>
             <p className="text-gray-200 h-16">{project.shortDesc}</p>
             <button
-              className={`font-semibold py-2 px-4 rounded transition                              bg-white hover:scale-105 text-black`}
+              className={`font-semibold py-2 px-4 rounded transition bg-white hover:scale-105 text-black`}
               onClick={(e) => {
                 e.stopPropagation();
                 setSelectedProject(project);
               }}
             >
-              View Project 
+              View Project
             </button>
           </div>
         ))}
@@ -91,7 +98,7 @@ const Project = () => {
       {/* Modal Overlay */}
       {selectedProject && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 sm:p-8"
           onClick={() => setSelectedProject(null)}
         >
           <div
@@ -154,7 +161,7 @@ const Project = () => {
                   rel="noopener noreferrer"
                   className="flex-1 bg-white hover:bg-white/60 text-black font-bold py-3 px-6 rounded-lg text-center transition"
                 >
-                  GitHub Link
+                  {selectedProject.btntype || 'View Project'}
                 </a>
                 <button
                   onClick={() => setSelectedProject(null)}
